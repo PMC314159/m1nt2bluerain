@@ -1,5 +1,6 @@
 const categories = document.querySelector(".categories");
 const homeLink = document.querySelector(".home-link");
+const pageLinks = [homeLink, ...categories.querySelectorAll("a")];
 const panels = Array.from(document.querySelectorAll(".panel"));
 
 function showPage(moveFocus) {
@@ -11,11 +12,13 @@ function showPage(moveFocus) {
     section.hidden = section !== panel;
   }
 
-  categories.hidden = Boolean(panel);
-  if (panel) {
-    homeLink.removeAttribute("aria-current");
-  } else {
-    homeLink.setAttribute("aria-current", "page");
+  const currentHash = panel ? `#${panel.id}` : "#home";
+  for (const link of pageLinks) {
+    if (link.hash === currentHash) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 
   if (moveFocus) {
